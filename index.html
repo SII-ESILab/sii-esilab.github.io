@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Explore CoCo and RAC-Nav, two robot navigation projects from the Embodied Spatial Intelligence Lab at Shanghai Innovation Institute.">
+  <meta property="og:title" content="ESI LAB · Embodied Spatial Intelligence Lab">
+  <meta property="og:description" content="Research on how robots understand their surroundings and navigate among people.">
+  <title>ESI LAB · Embodied Spatial Intelligence Lab</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/SpaceGrotesk-700.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/ui.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+  <symbol id="i-github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.1c-3.2.69-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.11-.75.41-1.26.74-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05a4.44 4.44 0 0 1 1.18 3.08c0 4.41-2.69 5.39-5.26 5.67.42.36.78 1.06.78 2.15v3.1c0 .3.21.67.8.55A11.5 11.5 0 0 0 12 .8"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.25" ry="9.6"/><path d="M2.4 12h19.2"/></symbol>
+    <symbol id="source" viewBox="0 0 24 24"><path d="m7 6.5-5.5 5.5L7 17.5m10-11 5.5 5.5-5.5 5.5M14.3 3.7 9.7 20.3"/></symbol>
+    <symbol id="replays" viewBox="0 0 24 24"><rect x="2" y="4.3" width="20" height="15.4" rx="3"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="game" viewBox="0 0 24 24"><path d="M6.5 5.2h11c2.1 0 3.2 1.75 3.7 4.2l1.2 6.5c.55 3.3-2.3 4.4-4.2 2.5L15.7 16H8.3l-2.5 2.4c-1.9 1.9-4.75.8-4.2-2.5l1.2-6.5c.5-2.45 1.6-4.2 3.7-4.2ZM5.5 10.8h4m-2-2v4m8-1v.1m2.5-2.2v.1"/></symbol>
+    <symbol id="document" viewBox="0 0 24 24"><path d="M6.5 2.4h7.1l5.8 5.8v11.4a2 2 0 0 1-2 2H6.5a2 2 0 0 1-2-2V4.4a2 2 0 0 1 2-2Z"/><path d="M13.5 2.4v6h5.8M8.5 12.5h7m-7 4h5"/></symbol>
+    <symbol id="board" viewBox="0 0 24 24"><path d="M2.5 20.5v-11h6v11m0 0V3h7v17.5m0 0V13h6v7.5m-20 0h21"/></symbol>
+    <symbol id="transport" viewBox="0 0 24 24"><path d="M8 5.25 19 12 8 18.75Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.25" height="14" rx="1"/><rect x="13.75" y="5" width="4.25" height="14" rx="1"/></symbol>
+  </svg>
+  <header class="mast" id="top">
+    <div class="wrap mast-inner">
+      <h1 lang="en"><a class="wordmark" href="#top"><img src="assets/esi-lab.svg" alt="ESI LAB · Embodied Spatial Intelligence Lab" width="1232" height="212"></a></h1>
+      <nav aria-label="Lab links" data-aria-zh="实验室链接">
+        <a class="institute" href="https://www.sii.edu.cn/" target="_blank" rel="noopener">
+          <img src="assets/sii.png" width="247" height="370" alt="">
+          <span data-zh="上海创智学院">Shanghai Innovation Institute</span>
+        </a>
+        <a class="github" href="https://github.com/SII-ESILab" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+        <button id="language" hidden lang="zh-CN" aria-label="切换到中文">中文</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="topic" aria-labelledby="navigation">
+      <header class="topic-header">
+        <h2 id="navigation" data-zh="导航">Navigation</h2>
+        <svg class="trajectory" viewBox="0 0 360 100" role="img" aria-label="CoCo navigation path in the CityNav plaza" data-aria-zh="CoCo 在 CityNav 广场的导航轨迹">
+          <title>CoCo · CityNav · plaza-08-s08</title>
+          <defs>
+            <pattern id="sample-grid" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="matrix(.866 .23 .5 -.3984 0 0)">
+              <ellipse cx="7.5" cy="7.5" rx="1.05" ry="1.4" fill="#61a89b"/>
+            </pattern>
+            <radialGradient id="fade"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".68"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            <mask id="grid-mask"><rect width="360" height="100" fill="url(#fade)"/></mask>
+            <linearGradient id="route-ink" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#007c65"/><stop offset="1" stop-color="#1c9d85"/></linearGradient>
+          </defs>
+          <rect width="360" height="100" fill="url(#sample-grid)" mask="url(#grid-mask)" opacity=".72"/>
+          <path class="trace" d="M57.67 22.49L80.77 28.64L86.95 31.54L95.85 32.58L121.43 39.56L120.05 41.55L116.21 43L114.34 45.35L110.21 47.19L107.51 51.25L96.12 60.29L95.38 61.23L96.05 61.82L113.55 66.86L138.69 72.26L147.26 75.36L166.27 80.16L167.54 79.93L169.17 77.31L181.19 68.68L183.26 66.14L188.41 62.98L212.52 43.69L215.86 41.97L220 37.67L242.61 19.95L302.33 35.53" stroke="url(#route-ink)" stroke-width="2.15" stroke-linejoin="round" fill="none" pathLength="1"/>
+          <circle cx="57.67" cy="22.49" r="4.3" stroke="#007c65" stroke-width="2" fill="white"/>
+          <circle cx="302.33" cy="35.53" r="10" fill="#00a886" opacity=".14"/>
+          <circle cx="302.33" cy="35.53" r="4.2" fill="#00896e"/>
+        </svg>
+      </header>
+      <div class="projects">
+        <article aria-labelledby="coco-title">
+          <div class="visual">
+            <a href="https://coco-nav.github.io/" tabindex="-1" target="_blank" rel="noopener" aria-label="CoCo project website" data-aria-zh="CoCo 项目主页">
+              <video width="1088" height="612" poster="assets/coco.webp" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true">
+                <source src="assets/coco.mp4" type='video/mp4; codecs="avc1.64001f"'>
+                <source src="assets/coco.webm" type="video/webm">
+                <img src="assets/coco.webp" alt="">
+              </video>
+            </a>
+            <button class="toggle" type="button" data-name="CoCo" hidden aria-label="Play CoCo preview">
+              <svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5"/><circle class="elapsed" cx="20" cy="20" r="18.5" pathLength="1"/></svg>
+              <svg class="transport" viewBox="0 0 24 24" aria-hidden="true"><use href="#transport"/></svg>
+            </button>
+          </div>
+          <h3 id="coco-title"><a href="https://coco-nav.github.io/" target="_blank" rel="noopener">CoCo</a></h3>
+          <p class="paper-title" lang="en">Code of Conduct: Code-Only Policies for Embodied Urban Navigation</p>
+          <ul class="resources" aria-label="CoCo resources" data-aria-zh="CoCo 相关资源">
+            <li><a href="https://coco-nav.github.io/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span data-zh="项目主页">Project</span></a></li>
+            <li><a href="https://github.com/CoCo-Nav/CoCo" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#source"/></svg><span data-zh="代码">Code</span></a></li>
+            <li><a href="https://coco-nav.github.io/#runs" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#replays"/></svg><span data-zh="回放">Replays</span></a></li>
+            <li><a href="https://coco-nav.github.io/#play" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#game"/></svg><span data-zh="试玩">Try a route</span></a></li>
+          </ul>
+        </article>
+        <article aria-labelledby="rac-title">
+          <div class="visual">
+            <a href="https://rac-nav.github.io/" tabindex="-1" target="_blank" rel="noopener" aria-label="RAC-Nav project website" data-aria-zh="RAC-Nav 项目主页">
+              <video width="1088" height="612" poster="assets/rac.webp" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true">
+                <source src="assets/rac.mp4" type='video/mp4; codecs="avc1.64001f"'>
+                <source src="assets/rac.webm" type="video/webm">
+                <img src="assets/rac.webp" alt="">
+              </video>
+            </a>
+            <button class="toggle" type="button" data-name="RAC-Nav" hidden aria-label="Play RAC-Nav preview">
+              <svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5"/><circle class="elapsed" cx="20" cy="20" r="18.5" pathLength="1"/></svg>
+              <svg class="transport" viewBox="0 0 24 24" aria-hidden="true"><use href="#transport"/></svg>
+            </button>
+          </div>
+          <h3 id="rac-title"><a href="https://rac-nav.github.io/" target="_blank" rel="noopener">RAC-Nav</a></h3>
+          <p class="paper-title" lang="en">RAC-Nav: Benchmarking and Improving Social Robot Navigation in Dynamic Human Environments</p>
+          <ul class="resources" aria-label="RAC-Nav resources" data-aria-zh="RAC-Nav 相关资源">
+            <li><a href="https://rac-nav.github.io/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span data-zh="项目主页">Project</span></a></li>
+            <li><a href="https://github.com/SII-ESILab/RAC-Nav" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#source"/></svg><span data-zh="代码">Code</span></a></li>
+            <li><a href="https://rac-nav.github.io/assets/RAC-Nav.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#document"/></svg><span data-zh="论文">Paper</span></a></li>
+            <li><a href="https://rac-nav.github.io/#leaderboard" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#board"/></svg><span data-zh="排行榜">Leaderboard</span></a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 ESI Lab</span>
+      <a class="institute" href="https://www.sii.edu.cn/" target="_blank" rel="noopener">
+        <img src="assets/sii.png" width="247" height="370" alt="">
+        <span data-zh="上海创智学院">Shanghai Innovation Institute</span>
+      </a>
+      <a href="assets/credits.txt" target="_blank" rel="noopener" data-zh="素材来源">Media credits</a>
+    </div>
+  </footer>
+</body>
+</html>

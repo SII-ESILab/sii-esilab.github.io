@@ -1,0 +1,23 @@
+ESI LAB
+Project films and credits
+
+CoCo · https://coco-nav.github.io/
+The Navigation section traces the recorded plaza-08-s08 path, projected into an oblique view and simplified for the screen.
+https://coco-nav.github.io/assets/data/runs.js
+
+The opening film illustrates the navigation skills using staged, animated encounters. The original film has been resized and encoded for silent playback. The still is a frame from the film.
+https://coco-nav.github.io/assets/motion/skills.mp4
+The project team's complete production and asset credits are included in CoCo-credits.md.
+https://coco-nav.github.io/assets/credits.md
+
+RAC-Nav · https://rac-nav.github.io/
+The preview reframes and combines three synchronized simulation reels from the project website. The still is a frame from the new edit.
+https://rac-nav.github.io/assets/hero/tokyo.mp4
+https://rac-nav.github.io/assets/hero/four.mp4
+https://rac-nav.github.io/assets/hero/panorama.mp4
+
+The Shanghai Innovation Institute symbol is the original PNG embedded in the institute’s official header logo.
+https://www.sii.edu.cn/_upload/tpl/00/09/9/template9/images/logo.svg
+
+The GitHub mark links to the lab's GitHub account. Its vector outline comes from the CoCo project page.
+Inter and Space Grotesk are distributed with their respective SIL Open Font Licenses in this directory.
