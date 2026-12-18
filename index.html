@@ -1,17 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="with-kitten">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#122123">
   <meta name="description" content="Explore CoCo and RAC-Nav, two robot navigation projects from the Embodied Spatial Intelligence Lab at Shanghai Innovation Institute.">
   <meta property="og:title" content="ESI LAB · Embodied Spatial Intelligence Lab">
   <meta property="og:description" content="Research on how robots understand their surroundings and navigate among people.">
   <title>ESI LAB · Embodied Spatial Intelligence Lab</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="preload" href="assets/SpaceGrotesk-700.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/Inter-400.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="scene/cover.css">
+  <script>
+    if(new URLSearchParams(location.search).get('cat')==='0') document.documentElement.classList.remove('with-kitten');
+  </script>
   <script defer src="assets/ui.js"></script>
+  <script type="module" src="scene/riverside.js?v=hd1"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
@@ -25,20 +30,82 @@
     <symbol id="transport" viewBox="0 0 24 24"><path d="M8 5.25 19 12 8 18.75Z"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.25" height="14" rx="1"/><rect x="13.75" y="5" width="4.25" height="14" rx="1"/></symbol>
   </svg>
-  <header class="mast" id="top">
-    <div class="wrap mast-inner">
-      <h1 lang="en"><a class="wordmark" href="#top"><img src="assets/esi-lab.svg" alt="ESI LAB · Embodied Spatial Intelligence Lab" width="1232" height="212"></a></h1>
-      <nav aria-label="Lab links" data-aria-zh="实验室链接">
+  <section id="top" class="cover" aria-label="ESI LAB interactive simulation of a quadruped robot walking with a kitten" data-aria-zh="ESI LAB 机器狗和小猫同行的交互仿真演示">
+    <div class="projection" aria-hidden="true">
+      <picture id="standby">
+        <source media="(max-aspect-ratio: 19/20)" srcset="scene/kitten-mobile.webp 912w, scene/kitten-tall.webp 1368w" sizes="max(100vw, 62vh)">
+        <img src="scene/kitten.webp" srcset="scene/kitten.webp 1920w, scene/kitten-uhd.webp 3840w" sizes="max(100vw, 187.5vh)" fetchpriority="high" alt="">
+      </picture>
+      <script>
+        if(!document.documentElement.classList.contains('with-kitten')){
+          document.querySelector('#standby source').srcset='scene/riverside-mobile.webp';
+          document.querySelector('#standby img').removeAttribute('srcset');
+          document.querySelector('#standby img').src='scene/riverside.webp';
+        }
+      </script>
+      <video id="street" playsinline muted loop disablepictureinpicture preload="none" tabindex="-1"></video>
+      <canvas id="aerial" hidden></canvas>
+      <div class="tint"></div>
+    </div>
+    <header class="mast">
+      <div class="frame mast-inner">
         <a class="institute" href="https://www.sii.edu.cn/" target="_blank" rel="noopener">
           <img src="assets/sii.png" width="247" height="370" alt="">
           <span data-zh="上海创智学院">Shanghai Innovation Institute</span>
         </a>
-        <a class="github" href="https://github.com/SII-ESILab" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-        <button id="language" hidden lang="zh-CN" aria-label="切换到中文">中文</button>
-      </nav>
+        <nav aria-label="Lab links" data-aria-zh="实验室链接">
+          <a href="#projects" data-zh="研究项目">Projects</a>
+          <a class="github" href="https://github.com/SII-ESILab" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a>
+          <button id="language" hidden lang="zh-CN" aria-label="切换到中文">中文</button>
+        </nav>
+      </div>
+    </header>
+    <div class="frame identity">
+      <h1><img src="assets/esi-lab.svg" alt="ESI LAB" width="1232" height="212">
+        <span data-zh="具身空间智能实验室">Embodied Spatial Intelligence Lab</span>
+      </h1>
     </div>
-  </header>
-  <main class="wrap">
+    <div class="frame dashboard">
+      <button type="button" id="lift" aria-pressed="false" aria-controls="aerial" aria-label="Hold to see the aerial view, or click to toggle" data-aria-zh="按住查看俯视图，或单击切换">
+        <span class="orbit" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m16 5 12 6.3-12 6.3L4 11.3 16 5Z" />
+            <path d="m4.3 16.2 11.7 6.1 11.7-6.1M4.3 21l11.7 6 11.7-6" />
+          </svg>
+        </span>
+        <span class="ground-label" data-zh="按住查看俯视图">Hold for aerial view</span>
+        <span class="held-label" data-zh="左右拖动旋转视角">Drag to orbit</span>
+        <span class="locked-label" data-zh="返回地面视角">Back to street view</span>
+        <span class="pending-label" data-zh="正在载入场景…">Loading scene…</span>
+        <span class="unavailable-label" data-zh="重新加载俯视图">Retry aerial view</span>
+      </button>
+      <div class="keys">
+        <span><i class="mint"></i><span data-zh="机器人路线">Robot route</span></span>
+        <span><i class="sand"></i><span data-zh="周边动向">Nearby motion</span></span>
+      </div>
+      <div class="playback">
+        <button id="run" class="tool" type="button" aria-label="Pause simulation">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#pause"/></svg>
+        </button>
+        <input id="seek" value="0" min="0" max="11.999" step="0.01" type="range" aria-label="Simulation timeline" data-aria-zh="仿真演示时间轴">
+        <button type="button" id="screen" class="tool" aria-label="Full screen" hidden>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="view-note" aria-live="polite" class="sr"></div>
+  </section>
+  <script>
+    if(!document.documentElement.classList.contains('with-kitten')){
+      const label=document.querySelector('.keys .sand + span');
+      label.textContent='Pedestrian motion';
+      label.dataset.zh='行人动向';
+      const cover=document.getElementById('top');
+      cover.setAttribute('aria-label','ESI LAB interactive simulation');
+      cover.dataset.ariaZh='ESI LAB 交互式仿真演示';
+    }
+  </script>
+  <main class="wrap" id="projects">
     <section class="topic" aria-labelledby="navigation">
       <header class="topic-header">
         <h2 id="navigation" data-zh="导航">Navigation</h2>
@@ -116,7 +183,7 @@
         <img src="assets/sii.png" width="247" height="370" alt="">
         <span data-zh="上海创智学院">Shanghai Innovation Institute</span>
       </a>
-      <a href="assets/credits.txt" target="_blank" rel="noopener" data-zh="素材来源">Media credits</a>
+      <a href="scene/credits.txt" target="_blank" rel="noopener" data-zh="素材来源">Media credits</a>
     </div>
   </footer>
 </body>
